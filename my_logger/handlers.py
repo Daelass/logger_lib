@@ -3,10 +3,10 @@ import sys
 import threading
 from .levels import LogLevel
 from .record import LogRecord
-from my_logger.formatters import BaseFormatter, TextFormatter
+from .formatters import BaseFormatter, TextFormatter
 
-class BaseHandeler(ABC):
-    def __imit__(self, level: LogLevel.DEBUG, formatter:BaseFormatter | None = None):
+class BaseHandler(ABC):
+    def __init__(self, level: LogLevel = LogLevel.DEBUG, formatter: BaseFormatter | None = None):
         self.level = level
         self.formatter = formatter or TextFormatter()
         self._lock = threading.Lock() # Thread güvenliği için
@@ -22,12 +22,12 @@ class BaseHandeler(ABC):
         """Biçimlendirilmiş mesajı fiziksel hedefe yazar."""
         pass
 
-class ConsoleHandeler(BaseHandeler):
+class ConsoleHandler(BaseHandler):
     def emit(self, formatted_message: str) -> None:
         sys.stdout.write(formatted_message + "\n")
         sys.stdout.flush()
 
-class FileHandler(BaseHandeler):
+class FileHandler(BaseHandler):
     def __init__(self, filepath: str, level: LogLevel = LogLevel.DEBUG, formatter: BaseFormatter | None = None):
         super().__init__(level, formatter)
         self.filepath = filepath

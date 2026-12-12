@@ -1,7 +1,7 @@
 from .levels import LogLevel
 from .record import LogRecord
 from .formatters import BaseFormatter, TextFormatter, JsonFormatter
-from .handlers import BaseFormatter, ConsoleHandler, FileHandler, BaseHandler
+from .handlers import BaseHandler, ConsoleHandler, FileHandler
 from .logger import Logger
 
 # "from my_logger import *" yapıldığında sadece bu listedekiler dışarı aktarılır.

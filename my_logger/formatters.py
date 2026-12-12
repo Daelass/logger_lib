@@ -5,7 +5,7 @@ from .record import LogRecord
 class BaseFormatter(ABC):
     @abstractmethod
     def format(self, record: LogRecord) -> str:
-        """LogRecord nesnesini string fotmata çevirir"""
+        """LogRecord nesnesini string formata çevirir"""
         pass
 
 class TextFormatter(BaseFormatter):

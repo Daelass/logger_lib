@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from my_logger.levels import LogLevel
+from .levels import LogLevel
 
 @dataclass(frozen=True) # Immutable (değiştirilemez) veri paketi.
 class LogRecord:

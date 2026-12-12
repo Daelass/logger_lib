@@ -1,14 +1,14 @@
-from my_logger.levels import LogLevel
+from .levels import LogLevel
 from .record import LogRecord
-from my_logger.handlers import BaseHandeler
+from .handlers import BaseHandler
 
 class Logger:
     def __init__(self, name: str, level: LogLevel = LogLevel.DEBUG):
         self.name = name
         self.level = level
-        self._handlers: list[BaseHandeler] = []
+        self._handlers: list[BaseHandler] = []
 
-    def add_handler(self, handler: BaseHandeler) -> None:
+    def add_handler(self, handler: BaseHandler) -> None:
         self._handlers.append(handler)
 
     def _log(self, level: LogLevel, message: str, **extra) -> None:
